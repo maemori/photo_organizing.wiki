@@ -1,23 +1,58 @@
-# photo_organizing (大量の写真を整理するアプリケーション)
+# 1.基本設定
 
-## 0.はじめに
+### 1.1.設定内容
+ファイル名： ./config.ini
+```
+[setting]
+# ディレクトリ設定
+## 入力ディレクトリ
+input_dir = ./test/input_photo
+;input_dir = ~/Pictures/Narrative Clip/maemori@kurobuta.jp/clip_81103d62
+## 整理済み写真格納場所（モザイク処理あり）
+public_dir = ./test/output_public_photo
+;public__dir = ~/ownCloud/Photos/public
+## 整理済み写真格納場所（モザイク処理なし）
+private_dir = ./test/output_private_photo
+;private_dir = ~/ownCloud/Photos/private
+## 破棄写真格納ディレクトリ
+trash_dir = ./test/trash
+;trash_dir = ~/ownCloud/Photos/trash
+## バックアップディレクトリ
+backup_dir = ./test/backup
+;backup_dir = ~/ownCloud/Photos/backup
 
-![Narrative Clip 2](http://getnarrative.com/assets/images/box.png)
+# 動作設定
+## デバッグモード: On(True), Off(False)
+;debug = True
+debug = False
+## ピンボケ閾値: 数値が大きいほどピンボケ判定が厳しくなる
+blurry_value = 105.0
+## 類似判定閾値: 数値が大きいほど類似度が厳しくなる
+compare_value = 40.0
 
-ライフログカメラの「[Narrative Clip 2](http://getnarrative.com/)」(ナラティブ クリップ 2)を使用すると30秒に1枚自動で撮影してくれます。  
-朝から晩まで（16時ほど）首からぶら下げていると約2,000枚ほどその間の出来事を写真として保存してくれます。
-旅行や散歩、居酒屋巡りなど強い味方なのですが、この2,000枚の写真の中にはブレているものや同じようなものなどライフログとしてはノイズ的な写真が多くその日の出来事がそのノイズに埋もれてしましライフログの価値を下げてしまっています。 (写真をネット上にアップする際に一々人の顔にモザイクをかけるのも手間) 
+# 除外対象ファイル
+move_files = .mp4
+delete_files = .DS_Store, *.json, *.bin',
 
-当機能はそのノイズを除去しライフログとしての価値を高めることを目的としています。
+[thumbnail]
+# 縮小サイズ(%)
+reduced_size = 5.0
+# サムネイルの横枚
+number_horizontal = 10
+# 余白用画像
+blank_image = ./resource/BlankPhoto.jpg
+```
 
-### 適用前の状態
+## 2.顔認識カスケードファイル
 
-### 適用後の状態
-
-## 1.機能概要
-
-* 類似写真の除去
-* ブイている写真の除去
-* 顔をモザイク化
-* サムネイルの作成
-
+### 2.1.設定内容
+ファイル名： ./photo/config.ini
+```
+[cascade_file]
+# 顔探索用設定ファイル
+SIDE_FACE = ./cascade/haarcascade_profileface.xml
+;FRONT_FACE_DEFAULT = ./cascade/haarcascade_frontalface_default.xml
+FRONT_FACE_ALT = ./cascade/haarcascade_frontalface_alt.xml
+;FRONT_FACE_ALT2 = ./cascade/haarcascade_frontalface_alt2.xml
+FRONT_FACE_ALT_TREE = ./cascade/haarcascade_frontalface_alt_tree.xml
+```
