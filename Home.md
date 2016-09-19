@@ -43,16 +43,24 @@ number_horizontal = 10
 blank_image = ./resource/BlankPhoto.jpg
 ```
 
-## 2.顔認識カスケードファイル
+## 2.顔認識設定
 
 ### 2.1.設定内容
 ファイル名： ./photo/config.ini
 ```
-[cascade_file]
+[cascade_file]a
 # 顔探索用設定ファイル
 SIDE_FACE = ./cascade/haarcascade_profileface.xml
 ;FRONT_FACE_DEFAULT = ./cascade/haarcascade_frontalface_default.xml
 FRONT_FACE_ALT = ./cascade/haarcascade_frontalface_alt.xml
 ;FRONT_FACE_ALT2 = ./cascade/haarcascade_frontalface_alt2.xml
 FRONT_FACE_ALT_TREE = ./cascade/haarcascade_frontalface_alt_tree.xml
+;SMAILE = ./cascade/haarcascade_smile.xml
+;UPPERBODY = ./cascade/haarcascade_upperbody.xml
+
+[detect_multi_scale]
+SCALE_FACTOR = 1.03
+MIN_NEIGHBORS = 5
+MIN_SIZE_X = 100
+MIN_SIZE_Y = 100
 ```
