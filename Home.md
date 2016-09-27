@@ -6,35 +6,32 @@
 [setting]
 # ディレクトリ設定
 ## 入力ディレクトリ
-input_dir = ./test/input_photo
-;input_dir = ~/Pictures/Narrative Clip/maemori@kurobuta.jp/clip_81103d62
-## 整理済み写真格納場所（モザイク処理あり）
-public_dir = ./test/output_public_photo
-;public__dir = ~/ownCloud/Photos/public
-## 整理済み写真格納場所（モザイク処理なし）
-private_dir = ./test/output_private_photo
-;private_dir = ~/ownCloud/Photos/private
-## 破棄写真格納ディレクトリ
-trash_dir = ./test/trash
-;trash_dir = ~/ownCloud/Photos/trash
-## バックアップディレクトリ
-backup_dir = ./test/backup
-;backup_dir = ~/ownCloud/Photos/backup
-
+input_dir = /Users/xxxxx/Pictures/Narrative Clip/xxxxxx/clip_xxxxx
+## 整理済み写真の移動先ディレクトリ
+output_dir = /Users/xxxxx/Photos/public
+## 破棄対象の写真を残す場合の移動先ディレクトリ（指定されない場合、対象の写真は破棄されます）
+trash_dir = /Users/xxxxx/Photos/trash
+## バックアップ先ディレクトリ（指定されない場合、バックアップは作成されません）
+backup_dir = /Users/xxxxx/Photos/backup
 # 動作設定
 ## デバッグモード: On(True), Off(False)
-;debug = True
-debug = False
+debug = True
+;debug = False
 ## ピンボケ閾値: 数値が大きいほどピンボケ判定が厳しくなる
-blurry_value = 105.0
+blurry_value = 80.0
 ## 類似判定閾値: 数値が大きいほど類似度が厳しくなる
-compare_value = 40.0
-
+compare_value = 30.0
+## モザイク処理の有無: On(True), Off(False)
+mosaic = True
+;mosaic = False
+# 処理対象外ファイル
+move_files = .mp4,
 # 除外対象ファイル
-move_files = .mp4
-delete_files = .DS_Store, *.json, *.bin',
+delete_files = .DS_Store, *.json, *.bin,
 
 [thumbnail]
+# サムネイルファイル名
+filename = thumbnail.png
 # 縮小サイズ(%)
 reduced_size = 5.0
 # サムネイルの横枚
