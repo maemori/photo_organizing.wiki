@@ -6,7 +6,7 @@
 [setting]
 # ディレクトリ設定
 ## 入力ディレクトリ
-input_dir = ~/Pictures/Narrative Clip/maemori@kurobuta.jp/clip_81103d62
+input_dir = ~/Pictures/Photos/input
 ## 整理済み写真の移動先ディレクトリ
 output_dir = ~/Pictures/Photos/public
 ## 破棄対象の写真を残す場合の移動先ディレクトリ（指定されない場合、対象の写真は破棄されます）
